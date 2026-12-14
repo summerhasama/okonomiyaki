@@ -116,6 +116,7 @@ h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
 .note{font-size:13px;color:#7a5a46;overflow-wrap:anywhere}
 #shrImg{display:block;max-width:100%;max-height:46vh;margin:4px auto 0;border:2.5px solid var(--line);border-radius:18px 8px 20px 8px/8px 20px 8px 18px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #shrImg:not([src]){display:none}
+#fin{position:absolute;right:12px;top:12px;z-index:6;min-width:90px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #snap{position:absolute;right:12px;bottom:12px;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden}
 .cur{position:absolute;top:0;bottom:0;width:50.5%;background:var(--red) linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.16) 49.6% 50.4%,transparent 50.4%);transition:transform 1s cubic-bezier(.7,0,.3,1)}
@@ -172,6 +173,7 @@ h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
    <div class="disc" id="cake"></div>
    <div id="toast" role="status"></div>
    <button class="pill solid" id="snap" type="button" hidden>Share photo</button>
+   <button class="pill solid" id="fin" type="button" hidden>Done</button>
    <div id="meter"><b>Spreading</b><span><i></i></span></div>
   </div>
  </div>
@@ -393,6 +395,7 @@ function confetti(){const h=gr.clientHeight;for(let j=0;j<40;j++){const e=docume
 
 function enter(){
  const s=steps[S.i];clearHint();clearTimeout(ht);clearInterval(tick);
+ $('#fin').hidden=!(s&&S.act&&S.ok);
  if(!s){finish();return}
  card(s);layout();renderCake();renderSide();meter();
  if(s.k==='cook')cook();
@@ -448,7 +451,7 @@ function doMove(cx,cy){
  S.top=[s.under,...S.top];S.side=[];S.pos=S.pos==='A'?'B':'A';
  next();bounce(cake);sparkle(G.c);
 }
-function complete(){
+function complete(){S.ok=0;$('#fin').hidden=true;
  const s=steps[S.i];S.act=false;
  if(s.k==='chop'){S.top=[];toast('Finely shredded. Lovely!')}
  else if(s.k==='spread'){const l=s.t==='side'?S.side:S.top;l[l.indexOf(s.pud)]=s.done}
@@ -498,7 +501,7 @@ function progress(s,amt){
  S.p+=amt;
  if(s.k==='spread'||s.k==='chop')(s.t==='side'?renderSide:renderCake)();
  else drawCv();
- meter();if(S.p>=1)complete();
+ meter();if(S.p>=1){if(s.k==='paint'){if(!S.ok){S.ok=1;$('#fin').hidden=false;toast('Looks great! Keep drizzling, or tap Done')}}else complete()}
 }
 
 /* tray */
@@ -537,7 +540,7 @@ gr.addEventListener('pointermove',e=>{
  if(!g)return;const s=steps[S.i];
  if(g.mode==='rub'){
   const d=Math.hypot(e.clientX-g.x,e.clientY-g.y);if(d<4)return;g.x=e.clientX;g.y=e.clientY;
-  if(s.k==='paint'){const st=S.strokes[s.tool];st[st.length-1].push(norm(e));progress(s,d/(G.D*2.6))}
+  if(s.k==='paint'){const st=S.strokes[s.tool];st[st.length-1].push(norm(e));progress(s,d/(G.D*2.6));if(!S.act)return}
   else if(s.k==='spread')progress(s,d/(G.D*4));
   else if(s.k==='chop')progress(s,d/(G.D*14));
   if(!S.act)g=null;
@@ -558,6 +561,7 @@ gr.addEventListener('keydown',e=>{
  if(S.end){bite(e);return}
  const s=steps[S.i];if(!s||busy)return;
  if(sel&&!S.act){const it=sel;setSel(null);handle(it,s.t||'cake');return}
+ if(S.act&&s.k==='paint'&&S.ok){$('#fin').click();return}
  if(S.act){if(s.k==='paint'){const y=.25+Math.random()*.5;S.strokes[s.tool].push([[.15,y],[.33,y-.1],[.5,y+.1],[.67,y-.1],[.85,y]])}progress(s,.25);return}
  if(s.k==='flip')flip();else if(s.k==='move')doMove(G.s[0],G.s[1]);
 });
@@ -670,12 +674,13 @@ $('#shrCopy').onclick=()=>{navigator.clipboard.writeText(APP).then(()=>$('#shrMs
  setTimeout(()=>{try{$('#go').focus({preventScroll:true})}catch(_){}},2200);
 }
 
+$('#fin').onclick=()=>{const s=steps[S.i];if(s&&s.k==='paint'&&S.act&&S.ok)complete()};
 /* sheets */
 $('#recSteps').innerHTML=steps.map(s=>`<li><b>${s.title}.</b> ${s.tip}</li>`).join('');
 $('#recB').onclick=()=>$('#rec').classList.add('on');
 $('#closeR').onclick=()=>$('#rec').classList.remove('on');
 $('#seeR').onclick=()=>{$('#done').classList.remove('on');$('#rec').classList.add('on')};
-const restart=()=>{clearInterval(tick);busy=false;S=fresh();$('#snap').hidden=true;$('#shr').classList.remove('on');if(gifUrl)URL.revokeObjectURL(gifUrl);gifBlob=null;gifUrl='';$('#shrImg').removeAttribute('src');cake.classList.remove('gone');applyBites();setSel(null);$('#done').classList.remove('on');$('#rec').classList.remove('on');enter()};
+const restart=()=>{$('#fin').hidden=true;clearInterval(tick);busy=false;S=fresh();$('#snap').hidden=true;$('#shr').classList.remove('on');if(gifUrl)URL.revokeObjectURL(gifUrl);gifBlob=null;gifUrl='';$('#shrImg').removeAttribute('src');cake.classList.remove('gone');applyBites();setSel(null);$('#done').classList.remove('on');$('#rec').classList.remove('on');enter()};
 $('#rst').onclick=restart;$('#again').onclick=restart;
 
 const ro=new ResizeObserver(()=>layout());
