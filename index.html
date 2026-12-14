@@ -4,37 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Okonomiyaki teppan</title>
-<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger. Kawaii illustrated ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
+<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger. Japanese doodle style with hand-drawn outlines, Japanese labels and manga sound effects like ジュー, plus kawaii ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
 <meta property="og:title" content="Okonomiyaki teppan">
 <meta property="og:description" content="Cook your own Hiroshima-style okonomiyaki, step by step.">
 <meta property="og:url" content="https://summerhasama.github.io/okonomiyaki/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#24170f;--ink:#fbf1e6;--dim:#e2cbb6;--red:#d23b2f;--gold:#ffc63d;--paper:#fff6ea;--pink:#ff8fa3}
+:root{color-scheme:dark;--wob:255px 20px 225px 20px/20px 225px 20px 255px;--line:#2a1a12;--bg:#24170f;--ink:#fbf1e6;--dim:#e2cbb6;--red:#d23b2f;--gold:#ffc63d;--paper:#fff6ea;--pink:#ff8fa3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 "Yusei Magic",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,#gr:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #app{min-height:100%;height:100%;display:grid;grid-template-rows:auto auto minmax(250px,1fr) auto}
 .pad{padding-left:max(14px,calc((100% - 880px)/2),env(safe-area-inset-left,0px));padding-right:max(14px,calc((100% - 880px)/2),env(safe-area-inset-right,0px))}
 header{background:var(--red) linear-gradient(90deg,transparent 33.2%,rgba(0,0,0,.18) 33.2% 33.6%,transparent 33.6% 66.4%,rgba(0,0,0,.18) 66.4% 66.8%,transparent 66.8%);display:flex;align-items:center;gap:10px;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px;border-bottom:5px solid #9e2219}
-h1{font:clamp(21px,5.6vw,32px)/1.05 "Dela Gothic One",system-ui,sans-serif;margin:0;color:#fff;flex:1}
+h1 small{letter-spacing:0;white-space:nowrap}
+@media(max-width:440px){.crest{display:none}header .pill{padding:0 10px;font-size:14px}}
+.crest{flex:none;width:46px;height:46px;display:grid;place-items:center;border:2.5px solid #fff;border-radius:48% 52% 45% 55%/55% 45% 52% 48%;color:#fff;font:26px/1 "Hachi Maru Pop",sans-serif;transform:rotate(-8deg)}
+h1{font:clamp(20px,5.4vw,32px)/1.1 "Hachi Maru Pop",system-ui,sans-serif;margin:0;color:#fff;flex:1}
 header .pill{flex:none}
-h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#ffe3d6}
-.pill{min-height:44px;padding:0 13px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;font-weight:800;font-size:15px}
+h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
+.pill{min-height:44px;padding:0 13px;border-radius:var(--wob);border:2px solid #fff;background:transparent;color:#fff;font-weight:400;font-size:15px}
 .pill.solid{background:#fff;color:var(--red)}
 #card{padding-top:10px;padding-bottom:8px}
 #num{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:10px}
 #pb{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
 #pb i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .4s}
-#ttl{font:800 22px/1.15 "M PLUS Rounded 1c",sans-serif;margin:4px 0 2px}
+#ttl{font:400 22px/1.15 "Yusei Magic",sans-serif;margin:4px 0 2px}
 #tip{margin:0;font-size:16px;color:var(--ink);max-width:68ch}
-#do{margin:4px 0 0;font-size:15px;font-weight:700;color:var(--gold)}
+#do{margin:4px 0 0;font-size:15px;font-weight:400;color:var(--gold)}
 #gw{padding-top:4px;padding-bottom:10px;display:grid}
-#gr{position:relative;border-radius:22px;overflow:hidden;touch-action:none;min-height:240px;
+#gr{position:relative;border-radius:30px 16px 34px 14px/16px 32px 14px 30px;outline:2.5px solid rgba(255,246,234,.8);outline-offset:4px;overflow:hidden;touch-action:none;min-height:240px;
  background:radial-gradient(120% 90% at 35% 25%,#53565c,#303237 45%,#1f2024 100%);
  box-shadow:inset 0 0 0 7px #17181b,inset 0 0 0 9px #44464c,0 10px 24px rgba(0,0,0,.45)}
 #gr::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);pointer-events:none}
@@ -51,7 +54,9 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
 .disc.bounce{animation:bounce .45s}
 @keyframes bounce{30%{transform:translate(-50%,-50%) scale(1.07,.92)}60%{transform:translate(-50%,-50%) scale(.96,1.04)}}
 .disc.gone{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .5s,transform .5s}
-.nom{position:absolute;transform:translate(-50%,-50%);font:22px/1 "Dela Gothic One",sans-serif;color:#fff;text-shadow:0 2px 0 var(--red),0 0 8px rgba(0,0,0,.5);pointer-events:none;z-index:6;animation:nom .9s ease-out forwards}
+.sfx{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));font:26px/1 "Hachi Maru Pop",sans-serif;color:#fff;white-space:nowrap;pointer-events:none;z-index:6;-webkit-text-stroke:5px var(--line);paint-order:stroke fill;animation:sfx .9s ease-out forwards}
+@keyframes sfx{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.3);opacity:0}25%{transform:translate(-50%,-70%) rotate(var(--r)) scale(1.15);opacity:1}100%{transform:translate(-50%,-140%) rotate(var(--r)) scale(1);opacity:0}}
+.nom{-webkit-text-stroke:5px var(--line);paint-order:stroke fill;position:absolute;transform:translate(-50%,-50%);font:22px/1 "Hachi Maru Pop",sans-serif;color:#fff;text-shadow:0 2px 0 var(--red),0 0 8px rgba(0,0,0,.5);pointer-events:none;z-index:6;animation:nom .9s ease-out forwards}
 @keyframes nom{0%{transform:translate(-50%,-50%) scale(.4)}30%{transform:translate(-50%,-90%) scale(1.15)}100%{transform:translate(-50%,-180%) scale(1);opacity:0}}
 .crumb{width:8px;height:8px;clip-path:circle(50%)}
 .disc.flipping{animation:flip .72s ease-in-out}
@@ -72,17 +77,18 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
 @keyframes fall{to{transform:translateY(calc(var(--h) + 30px)) rotate(540deg)}}
 .chopfx{position:absolute;width:56px;height:56px;pointer-events:none;transform:translate(-30%,-80%);animation:chop .28s ease-in forwards}
 @keyframes chop{0%{transform:translate(-30%,-120%) rotate(-30deg)}60%{transform:translate(-30%,-75%) rotate(4deg)}100%{transform:translate(-30%,-80%);opacity:0}}
-#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);max-width:calc(100% - 28px);width:max-content;background:var(--paper);color:#3a2216;font-weight:700;font-size:15px;padding:8px 14px;border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;text-align:center;z-index:5}
+#toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);max-width:calc(100% - 28px);width:max-content;background:var(--paper);color:#3a2216;font-weight:400;font-size:15px;padding:8px 14px;border:2.5px solid var(--line);border-radius:var(--wob);box-shadow:3px 4px 0 rgba(0,0,0,.35);opacity:0;transition:.25s;pointer-events:none;text-align:center;z-index:5}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#meter{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(260px,calc(100% - 28px));background:rgba(20,12,8,.78);border-radius:14px;padding:6px 12px 9px;font-size:13px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:5}
+#meter{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(260px,calc(100% - 28px));background:rgba(20,12,8,.78);border-radius:14px;padding:6px 12px 9px;font-size:13px;font-weight:400;opacity:0;transition:.25s;pointer-events:none;z-index:5}
 #meter.on{opacity:1}
 #meter span{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:4px;overflow:hidden}
 #meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8a3d);border-radius:4px}
 #tray{background:#8d5a34 repeating-linear-gradient(178deg,rgba(0,0,0,.07) 0 3px,transparent 3px 14px);border-top:5px solid #6a3f20;padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;touch-action:none}
 @media(min-width:640px){#tray{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(min-width:1000px){#tray{grid-template-columns:repeat(12,minmax(0,1fr))}}
-.it{background:var(--paper);color:#3a2216;border:0;border-radius:14px;min-height:66px;padding:4px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:700;line-height:1.1;text-align:center;box-shadow:0 3px 0 #5e3518;touch-action:none;transition:transform .15s}
+.it{background:var(--paper);color:#3a2216;border:2.5px solid var(--line);border-radius:var(--wob);min-height:66px;padding:4px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:400;line-height:1.1;text-align:center;box-shadow:0 3px 0 #5e3518;touch-action:none;transition:transform .15s}
 .it svg{width:36px;height:36px;flex:none}
+.it small{font-size:13px;color:#b0402f;line-height:1}
 .it:active{transform:translateY(2px)}
 .it.sel{background:#fff1bf;box-shadow:0 0 0 3px var(--gold),0 3px 0 #5e3518}
 .it.hint{animation:wig .9s ease-in-out infinite;box-shadow:0 0 0 3px var(--gold),0 3px 0 #5e3518}
@@ -91,19 +97,19 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
 .sheet{position:fixed;z-index:30;left:0;right:0;bottom:0;background:var(--paper);color:#3a2216;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.4);padding-top:20px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));max-height:88%;overflow-y:auto;transform:translateY(105%);transition:transform .35s;-webkit-user-select:text;user-select:text}
 .sheet.on{transform:none}
 #done{max-height:58%}
-.sheet h2{font:32px/1.05 "Dela Gothic One",sans-serif;margin:0 0 8px;color:var(--red)}
+.sheet h2{font:32px/1.05 "Hachi Maru Pop",sans-serif;margin:0 0 8px;color:var(--red)}
 .sheet h3{font-size:18px;margin:16px 0 6px}
 .sheet p{margin:0 0 10px}
 .sheet ul,.sheet ol{margin:0;padding-left:22px}
 .sheet li{margin:0 0 8px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
-.stats div{background:#ffe8c7;border-radius:14px;padding:8px 14px;font-size:13px;font-weight:700}
+.stats div{background:#ffe8c7;border:2px solid var(--line);border-radius:var(--wob);padding:8px 14px;font-size:13px;font-weight:400}
 .stats b{display:block;font-size:28px;line-height:1.1;color:var(--red)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .sheet .pill{border-color:var(--red);color:var(--red)}
 .sheet .pill.solid{background:var(--red);color:#fff}
 .note{font-size:13px;color:#7a5a46;overflow-wrap:anywhere}
-#shrImg{display:block;max-width:100%;max-height:46vh;margin:4px auto 0;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+#shrImg{display:block;max-width:100%;max-height:46vh;margin:4px auto 0;border:2.5px solid var(--line);border-radius:18px 8px 20px 8px/8px 20px 8px 18px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 #shrImg:not([src]){display:none}
 #snap{position:absolute;right:12px;bottom:12px;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden}
@@ -121,18 +127,18 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
 .arm{transform-box:fill-box;animation:wave .6s ease-in-out 1.1s infinite alternate}
 .arm.l{transform-origin:100% 50%}.arm.r{transform-origin:0 50%;animation-delay:1.4s}
 @keyframes wave{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
-.orb{position:absolute;width:26%;aspect-ratio:1;left:calc(50% + var(--x) - 13%);top:calc(50% + var(--y) - 13%);background:var(--paper);border-radius:50%;padding:4%;box-shadow:0 5px 0 #9e2219;animation:popin .5s cubic-bezier(.3,1.7,.5,1) both,float 2s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .5s)}
+.orb{position:absolute;width:26%;aspect-ratio:1;left:calc(50% + var(--x) - 13%);top:calc(50% + var(--y) - 13%);background:var(--paper);border:2.5px solid var(--line);border-radius:48% 52% 46% 54%/53% 47% 55% 45%;padding:4%;box-shadow:0 5px 0 #9e2219;animation:popin .5s cubic-bezier(.3,1.7,.5,1) both,float 2s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .5s)}
 .orb svg{width:100%;height:100%;display:block}
 @keyframes popin{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
 @keyframes float{50%{transform:translateY(-8px) rotate(5deg)}}
 .puff{position:absolute;left:var(--x);top:4%;width:22%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.6),transparent);animation:puff 2.2s linear infinite;animation-delay:var(--d);opacity:0}
 @keyframes puff{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-90%) scale(1.4);opacity:0}}
-.ttl{font:clamp(38px,11vw,60px)/1.05 "Dela Gothic One",sans-serif;margin:0;text-shadow:0 5px 0 #9e2219}
+.ttl{font:clamp(38px,11vw,60px)/1.05 "Hachi Maru Pop",sans-serif;margin:0;text-shadow:0 5px 0 #9e2219}
 .ttl span{display:inline-block;animation:hop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(1s + var(--i) * .06s)}
 @keyframes hop{0%{transform:translateY(-50px) scale(.6);opacity:0}100%{transform:none;opacity:1}}
-.isub{font-weight:800;font-size:18px;margin:8px 0 18px;color:#ffe3d6;animation:fadeup .5s ease-out 1.8s both}
+.isub{font-weight:400;font-size:18px;margin:8px 0 18px;color:#ffe3d6;animation:fadeup .5s ease-out 1.8s both}
 @keyframes fadeup{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
-#go{min-height:56px;padding:0 34px;border:0;border-radius:28px;background:#fff;color:var(--red);font:800 20px "M PLUS Rounded 1c",sans-serif;box-shadow:0 6px 0 #9e2219;animation:fadeup .5s ease-out 2.1s both,pulse 1.3s ease-in-out 2.7s infinite}
+#go{min-height:56px;padding:0 34px;border:3px solid var(--line);border-radius:var(--wob);background:#fff;color:var(--red);font:400 20px "Yusei Magic",sans-serif;box-shadow:0 6px 0 #9e2219;animation:fadeup .5s ease-out 2.1s both,pulse 1.3s ease-in-out 2.7s infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
 .tw{position:absolute;width:18px;height:18px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);left:var(--x);top:var(--y);animation:tw 1.6s ease-in-out infinite;animation-delay:var(--d);transition:opacity .3s}
 @keyframes tw{0%,100%{transform:scale(0) rotate(0)}50%{transform:scale(1) rotate(90deg)}}
@@ -140,9 +146,12 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="dL" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius=".75" result="d"/><feFlood flood-color="#2a1a12"/><feComposite in2="d" operator="in" result="o"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="5"/><feDisplacementMap in="m" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wL" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="dI" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feFlood flood-color="#2a1a12"/><feComposite in2="d" operator="in" result="o"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="1" seed="3"/><feDisplacementMap in="m" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
 <div id="app">
  <header class="pad">
-  <h1>Okonomiyaki<small>Hiroshima style</small></h1>
+  <span class="crest" aria-hidden="true">お</span><h1>Okonomiyaki<small>広島風 · Hiroshima style</small></h1>
   <button class="pill" id="recB" type="button">Recipe</button>
   <button class="pill solid" id="rst" type="button">Restart</button>
  </header>
@@ -204,7 +213,7 @@ h1 small{display:block;font:700 13px/1.3 "M PLUS Rounded 1c",sans-serif;color:#f
  <div class="ic">
   <div class="hero" id="hero"></div>
   <h2 class="ttl" id="ittl" aria-label="Okonomiyaki"></h2>
-  <p class="isub">Let's cook it Hiroshima style!</p>
+  <p class="isub">広島風お好み焼きを作ろう!<br>Let's cook it Hiroshima style!</p>
   <button id="go" type="button">Let's cook!</button>
  </div>
 </div>
@@ -220,21 +229,24 @@ let uid=0,EX=null;
 const FACE=(x,y,s,c='#3a2216')=>`<g class="blink"><circle cx="${x-s}" cy="${y}" r="${s*.32}" fill="${c}"/><circle cx="${x+s}" cy="${y}" r="${s*.32}" fill="${c}"/><circle cx="${x-s+s*.1}" cy="${y-s*.12}" r="${s*.11}" fill="#fff"/><circle cx="${x+s+s*.1}" cy="${y-s*.12}" r="${s*.11}" fill="#fff"/></g><ellipse cx="${x-s*1.55}" cy="${y+s*.55}" rx="${s*.38}" ry="${s*.22}" fill="#ff8fa3" opacity=".8"/><ellipse cx="${x+s*1.55}" cy="${y+s*.55}" rx="${s*.38}" ry="${s*.22}" fill="#ff8fa3" opacity=".8"/><path d="M${x-s*.35} ${y+s*.45}q${s*.35} ${s*.4} ${s*.7} 0" stroke="${c}" stroke-width="${s*.16}" fill="none" stroke-linecap="round"/>`;
 
 const items=[
- {id:'knife',name:'Knife',svg:`<path d="M8 34 34 8c3 3 4 8 1 12L16 39z" fill="#cfd6de"/><path d="M8 34 34 8c1.5 1.5 2 3 2 4L12 36z" fill="#eef2f6"/><rect x="2" y="34" width="16" height="7" rx="3" transform="rotate(-45 10 37)" fill="#8a4f2a"/>`},
- {id:'batter',name:'Batter',svg:`<path d="M33 22 43 5" stroke="#8a4f2a" stroke-width="4" stroke-linecap="round"/><path d="M7 22a17 15 0 0 0 34 0z" fill="#b8c0c9"/><ellipse cx="24" cy="22" rx="17" ry="4.5" fill="#f4dfa6"/>${FACE(24,30,3.2)}`},
- {id:'cabbage',name:'Cabbage',svg:`<circle cx="24" cy="26" r="17" fill="#9fd166"/><path d="M24 9c-8 6-10 18-6 33M24 9c8 6 10 18 6 33" stroke="#dff1b9" stroke-width="2" fill="none"/><path d="M12 14c4 3 6 8 5 14M36 14c-4 3-6 8-5 14" stroke="#7fb24b" stroke-width="2" fill="none"/>${FACE(24,27,3.4)}`},
- {id:'sprouts',name:'Bean sprouts',svg:`<g stroke="#e6d9b2" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 40c4-10 2-20 6-28"/><path d="M20 42c2-12 6-18 4-30"/><path d="M30 42c-2-10 4-18 2-28"/><path d="M38 40c-4-8 0-16-2-24"/></g><g fill="#ead36f"><circle cx="16" cy="11" r="3"/><circle cx="24" cy="11" r="3"/><circle cx="32" cy="13" r="3"/><circle cx="36" cy="16" r="3"/></g>`},
- {id:'tenkasu',name:'Tenkasu',svg:`<path d="M6 40c2-10 10-16 18-16s16 6 18 16z" fill="#f2d48f"/><g fill="#d9a453"><circle cx="15" cy="34" r="3"/><circle cx="24" cy="30" r="3.5"/><circle cx="33" cy="35" r="3"/><circle cx="20" cy="38" r="2.4"/><circle cx="29" cy="39" r="2.4"/></g><g fill="#fbe8b8"><circle cx="11" cy="38" r="2"/><circle cx="37" cy="39" r="2"/><circle cx="27" cy="27" r="2"/></g>`},
- {id:'pork',name:'Pork belly',svg:`<g transform="rotate(-25 24 24)"><rect x="4" y="15" width="40" height="18" rx="6" fill="#f2a3a0"/><rect x="5" y="19" width="38" height="3.5" rx="1.7" fill="#ffe9e2"/><rect x="5" y="26" width="38" height="2.5" rx="1.2" fill="#ffe9e2"/></g>${FACE(24,25,3)}`},
- {id:'noodles',name:'Noodles',svg:`<g stroke-width="3" fill="none" stroke-linecap="round"><path d="M6 18q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#dda75e"/><path d="M6 25q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#c98b3d"/><path d="M6 32q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#e2b46c"/><path d="M8 39q4-5 8 0t8 0 8 0 8 0" stroke="#b37230"/></g>`},
- {id:'egg',name:'Egg',svg:`<path d="M24 4c8 0 15 13 15 24a15 15 0 0 1-30 0C9 17 16 4 24 4z" fill="#fffaf0" stroke="#e5d6b9" stroke-width="1.5"/>${FACE(24,28,3.4)}`},
- {id:'sauce',name:'Sauce',svg:`<rect x="19" y="3" width="10" height="6" rx="2" fill="#d23b2f"/><path d="M20 9h8v5l5 6v21a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V20l5-6z" fill="#4a2311"/><rect x="15" y="24" width="18" height="12" fill="#ffc63d"/>${FACE(24,30,2.6)}`},
- {id:'mayo',name:'Mayo',svg:`<path d="M24 2l2 5h-4z" fill="#d23b2f"/><rect x="19" y="7" width="10" height="6" rx="2" fill="#d23b2f"/><path d="M16 13h16c3 0 4 3 4 6v19c0 4-3 7-7 7H19c-4 0-7-3-7-7V19c0-3 1-6 4-6z" fill="#fff6d8" stroke="#ead9a8" stroke-width="1.2"/><rect x="12" y="34" width="24" height="4" fill="#d23b2f"/>${FACE(24,26,2.8)}`},
- {id:'aonori',name:'Aonori',svg:`<rect x="13" y="6" width="22" height="7" rx="2" fill="#3c7a2a"/><rect x="11" y="12" width="26" height="31" rx="5" fill="#f2ecdd"/><rect x="11" y="24" width="26" height="19" rx="5" fill="#3f7d2c"/><g fill="#9bd27a"><circle cx="17" cy="30" r="1.3"/><circle cx="25" cy="34" r="1.3"/><circle cx="31" cy="29" r="1.3"/><circle cx="20" cy="38" r="1.3"/></g>`},
- {id:'hera',name:'Spatulas',svg:`<g transform="rotate(-20 24 24)"><rect x="9" y="4" width="12" height="20" rx="1.5" fill="#c9d0d8"/><rect x="13.5" y="24" width="3" height="8" fill="#9aa2ab"/><rect x="12" y="31" width="6" height="14" rx="3" fill="#8a4f2a"/></g><g transform="rotate(20 24 24)"><rect x="27" y="4" width="12" height="20" rx="1.5" fill="#dfe5eb"/><rect x="31.5" y="24" width="3" height="8" fill="#9aa2ab"/><rect x="30" y="31" width="6" height="14" rx="3" fill="#a0602f"/></g>`}
+ {id:'knife',jp:'包丁',name:'Knife',svg:`<path d="M8 34 34 8c3 3 4 8 1 12L16 39z" fill="#cfd6de"/><path d="M8 34 34 8c1.5 1.5 2 3 2 4L12 36z" fill="#eef2f6"/><rect x="2" y="34" width="16" height="7" rx="3" transform="rotate(-45 10 37)" fill="#8a4f2a"/>`},
+ {id:'batter',jp:'生地',name:'Batter',svg:`<path d="M33 22 43 5" stroke="#8a4f2a" stroke-width="4" stroke-linecap="round"/><path d="M7 22a17 15 0 0 0 34 0z" fill="#b8c0c9"/><ellipse cx="24" cy="22" rx="17" ry="4.5" fill="#f4dfa6"/>${FACE(24,30,3.2)}`},
+ {id:'cabbage',jp:'キャベツ',name:'Cabbage',svg:`<circle cx="24" cy="26" r="17" fill="#9fd166"/><path d="M24 9c-8 6-10 18-6 33M24 9c8 6 10 18 6 33" stroke="#dff1b9" stroke-width="2" fill="none"/><path d="M12 14c4 3 6 8 5 14M36 14c-4 3-6 8-5 14" stroke="#7fb24b" stroke-width="2" fill="none"/>${FACE(24,27,3.4)}`},
+ {id:'sprouts',jp:'もやし',name:'Bean sprouts',svg:`<g stroke="#e6d9b2" stroke-width="3" fill="none" stroke-linecap="round"><path d="M10 40c4-10 2-20 6-28"/><path d="M20 42c2-12 6-18 4-30"/><path d="M30 42c-2-10 4-18 2-28"/><path d="M38 40c-4-8 0-16-2-24"/></g><g fill="#ead36f"><circle cx="16" cy="11" r="3"/><circle cx="24" cy="11" r="3"/><circle cx="32" cy="13" r="3"/><circle cx="36" cy="16" r="3"/></g>`},
+ {id:'tenkasu',jp:'天かす',name:'Tenkasu',svg:`<path d="M6 40c2-10 10-16 18-16s16 6 18 16z" fill="#f2d48f"/><g fill="#d9a453"><circle cx="15" cy="34" r="3"/><circle cx="24" cy="30" r="3.5"/><circle cx="33" cy="35" r="3"/><circle cx="20" cy="38" r="2.4"/><circle cx="29" cy="39" r="2.4"/></g><g fill="#fbe8b8"><circle cx="11" cy="38" r="2"/><circle cx="37" cy="39" r="2"/><circle cx="27" cy="27" r="2"/></g>`},
+ {id:'pork',jp:'豚バラ',name:'Pork belly',svg:`<g transform="rotate(-25 24 24)"><rect x="4" y="15" width="40" height="18" rx="6" fill="#f2a3a0"/><rect x="5" y="19" width="38" height="3.5" rx="1.7" fill="#ffe9e2"/><rect x="5" y="26" width="38" height="2.5" rx="1.2" fill="#ffe9e2"/></g>${FACE(24,25,3)}`},
+ {id:'noodles',jp:'そば',name:'Noodles',svg:`<g stroke-width="3" fill="none" stroke-linecap="round"><path d="M6 18q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#dda75e"/><path d="M6 25q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#c98b3d"/><path d="M6 32q4-5 8 0t8 0 8 0 8 0 6 0" stroke="#e2b46c"/><path d="M8 39q4-5 8 0t8 0 8 0 8 0" stroke="#b37230"/></g>`},
+ {id:'egg',jp:'たまご',name:'Egg',svg:`<path d="M24 4c8 0 15 13 15 24a15 15 0 0 1-30 0C9 17 16 4 24 4z" fill="#fffaf0" stroke="#e5d6b9" stroke-width="1.5"/>${FACE(24,28,3.4)}`},
+ {id:'sauce',jp:'ソース',name:'Sauce',svg:`<rect x="19" y="3" width="10" height="6" rx="2" fill="#d23b2f"/><path d="M20 9h8v5l5 6v21a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V20l5-6z" fill="#4a2311"/><rect x="15" y="24" width="18" height="12" fill="#ffc63d"/>${FACE(24,30,2.6)}`},
+ {id:'mayo',jp:'マヨ',name:'Mayo',svg:`<path d="M24 2l2 5h-4z" fill="#d23b2f"/><rect x="19" y="7" width="10" height="6" rx="2" fill="#d23b2f"/><path d="M16 13h16c3 0 4 3 4 6v19c0 4-3 7-7 7H19c-4 0-7-3-7-7V19c0-3 1-6 4-6z" fill="#fff6d8" stroke="#ead9a8" stroke-width="1.2"/><rect x="12" y="34" width="24" height="4" fill="#d23b2f"/>${FACE(24,26,2.8)}`},
+ {id:'aonori',jp:'青のり',name:'Aonori',svg:`<rect x="13" y="6" width="22" height="7" rx="2" fill="#3c7a2a"/><rect x="11" y="12" width="26" height="31" rx="5" fill="#f2ecdd"/><rect x="11" y="24" width="26" height="19" rx="5" fill="#3f7d2c"/><g fill="#9bd27a"><circle cx="17" cy="30" r="1.3"/><circle cx="25" cy="34" r="1.3"/><circle cx="31" cy="29" r="1.3"/><circle cx="20" cy="38" r="1.3"/></g>`},
+ {id:'hera',jp:'ヘラ',name:'Spatulas',svg:`<g transform="rotate(-20 24 24)"><rect x="9" y="4" width="12" height="20" rx="1.5" fill="#c9d0d8"/><rect x="13.5" y="24" width="3" height="8" fill="#9aa2ab"/><rect x="12" y="31" width="6" height="14" rx="3" fill="#8a4f2a"/></g><g transform="rotate(20 24 24)"><rect x="27" y="4" width="12" height="20" rx="1.5" fill="#dfe5eb"/><rect x="31.5" y="24" width="3" height="8" fill="#9aa2ab"/><rect x="30" y="31" width="6" height="14" rx="3" fill="#a0602f"/></g>`}
 ];
 const IT=Object.fromEntries(items.map(i=>[i.id,i]));
-const icon=id=>`<svg viewBox="0 0 48 48" aria-hidden="true">${IT[id].svg}</svg>`;
+const icon=id=>`<svg viewBox="0 0 48 48" aria-hidden="true"><g filter="url(#dI)">${IT[id].svg}</g></svg>`;
+const DEFS=`<defs><filter id="dL" x="-8%" y="-8%" width="116%" height="116%"><feMorphology in="SourceAlpha" operator="dilate" radius=".75" result="d"/><feFlood flood-color="#2a1a12"/><feComposite in2="d" operator="in" result="o"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="5"/><feDisplacementMap in="m" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="wL" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`;
+const OUT=new Set(['board','puddle','crepe','sprouts','tenkasu','pork','drizzle','crepeBrown','noodles','noodlesUnder','puddleEgg','egg','eggUnder','eggCooked','sauce']);
+const lay=(n,k)=>`<g filter="url(#${OUT.has(n)?'dL':'wL'})">${L[n](rng(n+k),k)}</g>`;
 
 const steps=[
  {k:'chop',it:'knife',t:'cake',m:'Chopping',title:'Chop the cabbage',tip:'Everything starts with cabbage, and lots of it. Shred it as finely as you can: thin strands steam soft and sweet on the griddle.',do:'Drag the knife onto the cabbage, then tap fast to chop.'},
@@ -301,7 +313,7 @@ function draw(el,list,pop){
   const k=cnt[n]=(cnt[n]??-1)+1;
   if(n==='paint'){el.append(cv);return}
   const d=document.createElement('div');d.className='ly'+(pop&&j===list.length-1?' pop':'');
-  d.innerHTML=`<svg viewBox="0 0 100 100">${L[n](rng(n+k),k)}</svg>`;el.append(d);
+  d.innerHTML=`<svg viewBox="0 0 100 100">${lay(n,k)}</svg>`;el.append(d);
  });
  return el;
 }
@@ -367,7 +379,7 @@ function enter(){
  if(s.it)ht=setTimeout(glow,10000);
 }
 function next(){S.i++;S.n=0;S.p=0;S.act=false;enter()}
-function cook(){const s=steps[S.i],t0=Date.now();tick=setInterval(()=>{S.p=(Date.now()-t0)/(s.secs*1000);meter();if(S.p>=1){clearInterval(tick);sparkle(G.c);next()}},100)}
+function cook(){const s=steps[S.i],t0=Date.now();let z=0;tick=setInterval(()=>{if(z++%8===0)sfxC('ジュー');S.p=(Date.now()-t0)/(s.secs*1000);meter();if(S.p>=1){clearInterval(tick);sparkle(G.c);next()}},100)}
 function finish(){
  card(null);meter();S.end=S.end||Date.now();$('#snap').hidden=false;
  if(!S.top.includes('face'))S.top.push('face');
@@ -395,7 +407,7 @@ function bite(e){
  S.bites.push([+x.toFixed(3),+y.toFixed(3)]);
  applyBites();bounce(cake);
  const gr0=gr.getBoundingClientRect(),gx=r.left-gr0.left+x*r.width,gy=r.top-gr0.top+y*r.height;
- const n=document.createElement('div');n.className='nom';n.textContent=['Nom!','Mmm!','Oishii!','Crunch!','Yum!'][S.bites.length%5];n.style.left=gx+'px';n.style.top=gy+'px';gr.append(n);setTimeout(()=>n.remove(),900);
+ const n=document.createElement('div');n.className='nom';n.lang='ja';n.textContent=['パクッ!','もぐもぐ','おいしい!','サクッ!','うまっ!'][S.bites.length%5];n.style.left=gx+'px';n.style.top=gy+'px';gr.append(n);setTimeout(()=>n.remove(),900);
  crumbs(gx,gy);
  $('#do').textContent=S.bites.length>=BITES?'All gone. Gochisousama!':`${BITES-S.bites.length} bites left.`;
  if(S.bites.length>=BITES){busy=true;setTimeout(()=>{busy=false;eaten()},450)}
@@ -405,7 +417,7 @@ function eaten(){cake.classList.add('gone');confetti();toast('Gochisousama! Clea
 function flip(){
  const s=steps[S.i];busy=true;clearHint();cake.classList.add('flipping');
  setTimeout(()=>{S.top=[...s.after];renderCake();drawCv()},360);
- setTimeout(()=>{cake.classList.remove('flipping');busy=false;sparkle(G.c);toast('Nice flip!');next()},740);
+ setTimeout(()=>{cake.classList.remove('flipping');busy=false;sparkle(G.c);sfxC('クルッ!');toast('Nice flip!');next()},740);
 }
 function doMove(cx,cy){
  const s=steps[S.i];
@@ -437,7 +449,7 @@ function handle(it,w){
  if(s.k==='flip'){flip();return}
  const list=s.t==='side'?S.side:S.top,el=s.t==='side'?side:cake;
  if(s.k==='drop'){
-  S.n++;list.push(s.layer);(s.t==='side'?renderSide:renderCake)(true);bounce(el);sparkle(s.t==='side'?G.s:G.c,6);
+  S.n++;list.push(s.layer);sfxC('ポン!',s.t==='side'?G.s:G.c);(s.t==='side'?renderSide:renderCake)(true);bounce(el);sparkle(s.t==='side'?G.s:G.c,6);
   if(S.n>=s.n){busy=true;setTimeout(()=>{busy=false;next()},500)}else toast(`${s.n-S.n} more`);
   return;
  }
@@ -445,7 +457,7 @@ function handle(it,w){
  if(s.k==='chop')S.top=['board'];
  else if(s.k==='spread')list.push(s.pud);
  else if(!S.top.includes('paint'))S.top.push('paint');
- renderCake(s.k!=='paint');renderSide(s.t==='side');bounce(el);meter();
+ renderCake(s.k!=='paint');renderSide(s.t==='side');bounce(el);meter();sfxC(s.k==='chop'?'トントン':s.k==='spread'?'ジュワ~':s.tool==='sauce'?'トロ~':'ニュル~',s.t==='side'?G.s:G.c);
  toast(s.k==='chop'?'Tap tap tap to chop!':s.k==='spread'?'Now rub in circles to spread it':s.tool==='sauce'?'Now drizzle it on with your finger':'Now zigzag your finger across');
 }
 
@@ -458,7 +470,9 @@ function where(x,y){
 }
 function norm(e){const r=cake.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(3),+((e.clientY-r.top)/r.height).toFixed(3)]}
 function setSel(id){sel=id;tray.querySelectorAll('.it').forEach(b=>b.classList.toggle('sel',b.dataset.id===id))}
-function chopAt(x,y){const r=gr.getBoundingClientRect(),e=document.createElement('div');e.className='chopfx';e.innerHTML=icon('knife');e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';gr.append(e);setTimeout(()=>e.remove(),300)}
+function sfx(t,x,y){const e=document.createElement('div');e.className='sfx';e.lang='ja';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--r',(Math.random()*24-12).toFixed(0)+'deg');gr.append(e);setTimeout(()=>e.remove(),950)}
+const sfxC=(t,p=G.c,dx=0)=>sfx(t,p[0]+dx+(Math.random()-.5)*G.D*.4,p[1]-G.D*.3);
+function chopAt(x,y){const gb=gr.getBoundingClientRect();if(Math.random()<.5)sfx('トン!',x-gb.left+20,y-gb.top-30);const r=gr.getBoundingClientRect(),e=document.createElement('div');e.className='chopfx';e.innerHTML=icon('knife');e.style.left=(x-r.left)+'px';e.style.top=(y-r.top)+'px';gr.append(e);setTimeout(()=>e.remove(),300)}
 function progress(s,amt){
  S.p+=amt;
  if(s.k==='spread'||s.k==='chop')(s.t==='side'?renderSide:renderCake)();
@@ -467,7 +481,7 @@ function progress(s,amt){
 }
 
 /* tray */
-tray.innerHTML=items.map(i=>`<button class="it" type="button" data-id="${i.id}" id="it-${i.id}">${icon(i.id)}<span>${i.name}</span></button>`).join('');
+tray.innerHTML=items.map(i=>`<button class="it" type="button" data-id="${i.id}" id="it-${i.id}">${icon(i.id)}<small lang="ja">${i.jp}</small><span>${i.name}</span></button>`).join('');
 let dr=null;
 tray.addEventListener('pointerdown',e=>{const b=e.target.closest('.it');if(!b)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}dr={it:b.dataset.id,x0:e.clientX,y0:e.clientY,g:null}});
 tray.addEventListener('pointermove',e=>{
@@ -532,7 +546,7 @@ const APP='https://summerhasama.github.io/okonomiyaki/';
 let dl=null,gifBlob=null,gifUrl='';
 dl={save:async({filename,data})=>{const f=new File([data],filename,{type:data.type||'image/gif'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'My okonomiyaki',text:'Cook your own: '+APP});return}catch(e){if(e&&e.name==='AbortError')throw{code:'declined'}}}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
 function svgImg(ents,t){
- EX=t;const inner=ents.map(([n,k])=>L[n](rng(n+k),k)).join('');EX=null;
+ EX=t;const inner=DEFS+ents.map(([n,k])=>lay(n,k)).join('');EX=null;
  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">${inner}</svg>`);
  return img.decode().then(()=>img);
 }
@@ -540,14 +554,14 @@ function star(x,cx,cy,r){x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,
 function bg(x,W,H,t){
  x.fillStyle='#24170f';x.fillRect(0,0,W,H);
  x.fillStyle='#d23b2f';x.fillRect(0,0,W,118);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(W/3,0,2,118);x.fillRect(W*2/3,0,2,118);x.fillStyle='#9e2219';x.fillRect(0,118,W,6);
- x.fillStyle='#fff';x.font='40px "Dela Gothic One", sans-serif';x.fillText('Okonomiyaki',24,64);
- x.fillStyle='#ffe3d6';x.font='800 18px "M PLUS Rounded 1c", sans-serif';x.fillText('Hiroshima style, cooked by me',24,96);
+ x.fillStyle='#fff';x.font='40px "Hachi Maru Pop", sans-serif';x.fillText('Okonomiyaki',24,64);
+ x.fillStyle='#ffe3d6';x.font='18px "Yusei Magic", sans-serif';x.fillText('広島風 · Hiroshima style, cooked by me',24,96);
  const g=x.createRadialGradient(170,200,20,240,330,320);g.addColorStop(0,'#55585e');g.addColorStop(.5,'#303237');g.addColorStop(1,'#1f2024');
  x.fillStyle='#17181b';x.beginPath();x.roundRect(14,138,W-28,384,28);x.fill();x.fillStyle=g;x.beginPath();x.roundRect(22,146,W-44,368,22);x.fill();
  x.fillStyle='rgba(0,0,0,.45)';x.beginPath();x.ellipse(240,340,152,150,0,0,7);x.fill();
  x.fillStyle='#8d5a34';x.fillRect(0,536,W,H-536);x.fillStyle='#6a3f20';x.fillRect(0,536,W,5);
- x.fillStyle='#fff6ea';x.font='800 17px "M PLUS Rounded 1c", sans-serif';x.fillText('Cook your own:',24,568);
- x.fillStyle='#ffc63d';x.font='800 15px "M PLUS Rounded 1c", sans-serif';x.fillText(APP.replace('https://',''),24,592);
+ x.fillStyle='#fff6ea';x.font='17px "Yusei Magic", sans-serif';x.fillText('Cook your own:',24,568);
+ x.fillStyle='#ffc63d';x.font='15px "Yusei Magic", sans-serif';x.fillText(APP.replace('https://',''),24,592);
 }
 function fx(x,t){
  for(let j=0;j<3;j++){const ph=(t+j/3)%1,y=300-ph*130,a=Math.sin(ph*Math.PI)*.45,cx=170+j*70;const g=x.createRadialGradient(cx,y,0,cx,y,46);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(cx-46,y-46,92,92)}
@@ -614,7 +628,7 @@ $('#shrCopy').onclick=()=>{navigator.clipboard.writeText(APP).then(()=>$('#shrMs
  const ring=[['cabbage',-64,-34],['egg',64,-34],['pork',-60,34],['sauce',60,34],['sprouts',-30,-64],['mayo',30,-64]];
  const dots=Array.from({length:22},(_,i)=>{const a=i*2.4,r=12+(i*7)%52;return`<circle cx="${(100+Math.cos(a)*r).toFixed(1)}" cy="${(96+Math.sin(a)*r*.9).toFixed(1)}" r="2" fill="#4e9034"/>`}).join('');
  $('#hero').innerHTML=ring.map(([id,x,y],j)=>`<div class="orb" style="--x:${x}%;--y:${y}%;--d:${(.9+j*.12).toFixed(2)}s">${icon(id)}</div>`).join('')+
- `<svg class="cake" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="62" ry="9" fill="rgba(0,0,0,.25)"/>
+ `<svg class="cake" viewBox="0 0 200 200" aria-hidden="true"><defs><filter id="dH" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#2a1a12"/><feComposite in2="d" operator="in" result="o"/><feMerge result="m"><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".05" seed="2"/><feDisplacementMap in="m" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#dH)"><ellipse cx="100" cy="184" rx="62" ry="9" fill="rgba(0,0,0,.25)"/>
  <ellipse class="arm l" cx="22" cy="118" rx="15" ry="10" fill="#eeb13f" stroke="#b46c27" stroke-width="3"/>
  <ellipse class="arm r" cx="178" cy="118" rx="15" ry="10" fill="#eeb13f" stroke="#b46c27" stroke-width="3"/>
  <circle cx="100" cy="100" r="78" fill="#eeb13f" stroke="#b46c27" stroke-width="4" stroke-dasharray="7 5"/>
@@ -622,7 +636,7 @@ $('#shrCopy').onclick=()=>{navigator.clipboard.writeText(APP).then(()=>$('#shrMs
  <path d="M50 78 64 62 72 88 88 60 98 90 114 60 124 90 140 62 152 80" stroke="#fff9ec" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${dots}
  <g class="blink"><circle cx="80" cy="112" r="9" fill="#fff"/><circle cx="120" cy="112" r="9" fill="#fff"/><circle cx="81" cy="113" r="5.5" fill="#1d0e06"/><circle cx="121" cy="113" r="5.5" fill="#1d0e06"/><circle cx="83" cy="110" r="2" fill="#fff"/><circle cx="123" cy="110" r="2" fill="#fff"/></g>
  <ellipse cx="64" cy="126" rx="8" ry="5" fill="#ff8fa3" opacity=".85"/><ellipse cx="136" cy="126" rx="8" ry="5" fill="#ff8fa3" opacity=".85"/>
- <path d="M92 124q8 9 16 0" stroke="#fff9ec" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`+
+ <path d="M92 124q8 9 16 0" stroke="#fff9ec" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></svg>`+
  [30,48,66].map((x,j)=>`<span class="puff" style="--x:${x}%;--d:${(1.2+j*.6).toFixed(1)}s"></span>`).join('');
  $('#intro .ic').insertAdjacentHTML('beforebegin',tws.map(([x,y,c,d])=>`<span class="tw" style="--x:${x};--y:${y};--c:${c};--d:${d}s"></span>`).join(''));
  $('#ittl').innerHTML=[...'Okonomiyaki'].map((ch,i)=>`<span style="--i:${i}" aria-hidden="true">${ch}</span>`).join('');
