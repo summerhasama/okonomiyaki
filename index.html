@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Okonomiyaki teppan</title>
-<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger. At the end you say itadakimasu, cut it into pieces with the spatula and tap each piece to eat it. The finished okonomiyaki tilts into a 3D stack so you can see every layer. Doodle style with hand-drawn outlines and wobbly borders, plus kawaii ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
+<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger. At the end you say itadakimasu, watch the spatula slice it into pieces and tap each piece to eat it. The finished okonomiyaki tilts into a 3D stack so you can see every layer. Doodle style with hand-drawn outlines and wobbly borders, plus kawaii ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
 <meta property="og:title" content="Okonomiyaki teppan">
 <meta property="og:description" content="Cook your own Hiroshima-style okonomiyaki, step by step.">
 <meta property="og:url" content="https://summerhasama.github.io/okonomiyaki/">
@@ -66,6 +66,10 @@ h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
 .disc.tilt>.sh{display:none}
 .stk{animation:stkin .7s ease-out}
 @keyframes stkin{from{opacity:0;transform:translateY(-12%)}to{opacity:1;transform:none}}
+.spat{position:absolute;left:0;top:0;transform-origin:0 0;z-index:6;pointer-events:none}
+.spat svg{width:100%;height:100%;display:block}
+.trace{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+.trace line{stroke:#2a140a;stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .pc{position:absolute;inset:0;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .pc>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pc>.ly,.pc>.cvimg{transform:translateY(-15%) scaleY(.55)}
@@ -443,17 +447,36 @@ function pieces(pop){
  if(pop)bounce(cake);
 }
 function slice(x0,y0,x1,y1){
+ if(busy)return;
  if((S.ate||[]).length){toast('Keep eating! No more cutting once you start');return}
  if(S.cuts.length>=4){toast('That is plenty of pieces. Tap one to eat it!');return}
  const r=cake.getBoundingClientRect(),dx=(x1-x0)/r.width,dy=(y1-y0)/r.height/.55;
  const a=nrm(Math.atan2(dy,dx))%Math.PI;
  if(S.cuts.some(c=>{const d=Math.abs(nrm(c)%Math.PI-a);return Math.min(d,Math.PI-d)<.3})){toast('Cut it at a different angle');return}
- S.cuts.push(+a.toFixed(3));renderCake();
- const gb=gr.getBoundingClientRect(),mx=(x0+x1)/2-gb.left,my=(y0+y1)/2-gb.top;
- const h=document.createElement('div');h.className='chopfx';h.innerHTML=icon('hera');h.style.left=mx+'px';h.style.top=my+'px';gr.append(h);setTimeout(()=>h.remove(),300);
- const n=document.createElement('div');n.className='nom';n.textContent=['Slice!','Chop!','Snip!','Slice!'][S.cuts.length-1];n.style.left=mx+'px';n.style.top=my+'px';gr.append(n);setTimeout(()=>n.remove(),900);
- sparkle(G.c,6);
- $('#do').textContent=S.cuts.length<2?'Cut it again, or tap a piece to eat it.':'Tap a piece to eat it.';
+ const gb=gr.getBoundingClientRect(),cx=r.left-gb.left+r.width/2,cy=r.top-gb.top+r.height*.35;
+ let ux=Math.cos(a),uy=Math.sin(a)*.55;const L=Math.hypot(ux,uy);ux/=L;uy/=L;
+ if((x1-x0)*ux+(y1-y0)*uy<0){ux=-ux;uy=-uy}
+ const half=r.width*.5*Math.hypot(Math.cos(a),Math.sin(a)*.55),sx=cx-ux*half,sy=cy-uy*half,ex=cx+ux*half,ey=cy+uy*half;
+ let deg=Math.atan2(uy,ux)*180/Math.PI;if(deg>90)deg-=180;if(deg<-90)deg+=180;
+ busy=true;
+ const tr=document.createElementNS('http://www.w3.org/2000/svg','svg');tr.setAttribute('class','trace');tr.innerHTML=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" pathLength="1"/>`;gr.append(tr);
+ const sp=document.createElement('div');sp.className='spat';const w=Math.max(70,r.width*.36);sp.style.width=w+'px';sp.style.height=w*1.5+'px';
+ sp.innerHTML=`<svg viewBox="0 0 60 90" aria-hidden="true"><g filter="url(#dI)"><rect x="25" y="4" width="10" height="34" rx="4" fill="#8a4f2a"/><rect x="27" y="8" width="2" height="26" rx="1" fill="#b07040"/><rect x="27.5" y="38" width="5" height="14" fill="#9aa2ab"/><path d="M4 52h52l-2 34H6z" fill="#cfd6de"/><path d="M4 52h52v5H4z" fill="#eef2f6"/><path d="M6 86h48" stroke="#8d969f" stroke-width="2"/></g></svg>`;
+ sp.style.left=sx+'px';sp.style.top=sy+'px';gr.append(sp);
+ const T=(dx,dy,up,sc,dg=deg)=>`translate(${dx}px,${dy-up}px) rotate(${dg}deg) translate(-50%,-96%) scale(${sc})`;
+ const sp2=sp.cloneNode(true);gr.append(sp2);
+ const DX=ex-sx,DY=ey-sy,dur=matchMedia('(prefers-reduced-motion: reduce)').matches?10:900;
+ sp.animate([{transform:T(0,0,60,1),opacity:0},{transform:T(0,0,0,1),opacity:1,offset:.18},{transform:T(0,0,-3,1.02),opacity:1,offset:.24},{transform:T(DX*.5,DY*.5,-3,1.02),opacity:1,offset:.55},{transform:T(DX*.92,DY*.92,-3,1.02),opacity:1,offset:.82},{transform:T(DX*.92,DY*.92,50,1),opacity:0}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+ sp2.animate([{transform:T(DX,DY,60,1,deg+10),opacity:0},{transform:T(DX,DY,0,1,deg+10),opacity:1,offset:.14},{transform:T(DX,DY,-3,1.02,deg+10),opacity:1,offset:.2},{transform:T(DX,DY,-3,1.02,deg+10),opacity:1,offset:.82},{transform:T(DX,DY,50,1,deg+10),opacity:0}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+ tr.querySelector('line').animate([{strokeDashoffset:1,offset:0},{strokeDashoffset:1,offset:.22},{strokeDashoffset:0,offset:.82},{strokeDashoffset:0}],{duration:dur,fill:'forwards'});
+ setTimeout(()=>{bounce(cake);const n=document.createElement('div');n.className='nom';n.textContent='Press!';n.style.left=sx+'px';n.style.top=(sy-20)+'px';gr.append(n);setTimeout(()=>n.remove(),900)},dur*.22);
+ setTimeout(()=>{
+  S.cuts.push(+a.toFixed(3));renderCake();tr.remove();
+  const n=document.createElement('div');n.className='nom';n.textContent=['Slice!','Chop!','Snip!','Slice!'][S.cuts.length-1];n.style.left=cx+'px';n.style.top=cy+'px';gr.append(n);setTimeout(()=>n.remove(),900);
+  sparkle(G.c,6);
+  $('#do').textContent=S.cuts.length<2?'Cut it again, or tap a piece to eat it.':'Tap a piece to eat it.';
+ },dur*.85);
+ setTimeout(()=>{sp.remove();sp2.remove();busy=false},dur+50);
 }
 function eatAt(x,y){
  if(busy)return;
