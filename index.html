@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Okonomiyaki teppan</title>
-<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger. The finished okonomiyaki tilts into a 3D stack so you can see every layer. Doodle style with hand-drawn outlines and wobbly borders, plus kawaii ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
+<meta name="claude:search" content="A cute interactive cooking game that teaches Hiroshima-style okonomiyaki step by step. Chop the cabbage, pour and spread the crepe batter, drag ingredients from a wooden tray onto a hot teppan griddle, flip with spatulas, stack it on noodles and egg, then drizzle the sauce and zigzag the mayo with your finger, cut it with the spatula and say itadakimasu. The finished okonomiyaki tilts into a 3D stack so you can see every layer. Doodle style with hand-drawn outlines and wobbly borders, plus kawaii ingredients with little faces, steam and sparkles. It opens with a smiling okonomiyaki dropping in as red curtains part. At the end you tap to take bites until the plate is clean, then save an animated photo to share. Like a cooking simulator or recipe game.">
 <meta property="og:title" content="Okonomiyaki teppan">
 <meta property="og:description" content="Cook your own Hiroshima-style okonomiyaki, step by step.">
 <meta property="og:url" content="https://summerhasama.github.io/okonomiyaki/">
@@ -56,6 +56,8 @@ h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
 .disc.gone{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .5s,transform .5s}
 .sfx{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));font:26px/1 "Hachi Maru Pop",sans-serif;color:#fff;white-space:nowrap;pointer-events:none;z-index:6;-webkit-text-stroke:5px var(--line);paint-order:stroke fill;animation:sfx .9s ease-out forwards}
 @keyframes sfx{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(.3);opacity:0}25%{transform:translate(-50%,-70%) rotate(var(--r)) scale(1.15);opacity:1}100%{transform:translate(-50%,-140%) rotate(var(--r)) scale(1);opacity:0}}
+.say{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:clamp(34px,10vw,56px)/1 "Hachi Maru Pop",sans-serif;color:#fff;white-space:nowrap;-webkit-text-stroke:7px var(--line);paint-order:stroke fill;pointer-events:none;z-index:7;animation:say 2.2s ease-out forwards}
+@keyframes say{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg);opacity:1}25%{transform:translate(-50%,-50%) scale(1) rotate(-3deg)}80%{opacity:1;transform:translate(-50%,-55%) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(-50%,-75%) scale(.9) rotate(-3deg)}}
 .nom{-webkit-text-stroke:5px var(--line);paint-order:stroke fill;position:absolute;transform:translate(-50%,-50%);font:22px/1 "Hachi Maru Pop",sans-serif;color:#fff;text-shadow:0 2px 0 var(--red),0 0 8px rgba(0,0,0,.5);pointer-events:none;z-index:6;animation:nom .9s ease-out forwards}
 @keyframes nom{0%{transform:translate(-50%,-50%) scale(.4)}30%{transform:translate(-50%,-90%) scale(1.15)}100%{transform:translate(-50%,-180%) scale(1);opacity:0}}
 .crumb{width:8px;height:8px;clip-path:circle(50%)}
@@ -184,7 +186,7 @@ h1 small{display:block;font:700 13px/1.3 "Yusei Magic",sans-serif;color:#ffe3d6}
  <h2>All gone!</h2>
  <p id="verdict"></p>
  <div class="stats"><div><b id="sTime">0:00</b>cooking time</div><div><b id="sMiss">0</b>wrong picks</div></div>
- <p>In Hiroshima you cut it into wedges with the spatula and eat it straight off the griddle. Shops often add green onion, squid, cheese or mochi too.</p>
+ <p>Shops often add green onion, squid, cheese or mochi too.</p>
  <div class="row"><button class="pill solid" id="again" type="button">Cook another</button><button class="pill solid" id="snap2" type="button">Share photo</button><button class="pill" id="seeR" type="button">See the recipe</button></div>
 </div>
 
@@ -272,11 +274,12 @@ const steps=[
  {k:'flip',it:'hera',t:'cake',after:['eggCooked'],title:'Flip, egg side up',tip:'One last flip so the egg faces up. Under it sit noodles, pork, cabbage and the crepe: the classic Hiroshima layers.',do:'Drag the spatulas onto it, or swipe up.'},
  {k:'paint',it:'sauce',t:'cake',tool:'sauce',m:'Saucing',title:'Drizzle the sauce',tip:'Okonomi sauce is thicker and sweeter than Worcestershire. Drizzle it on in lines, swirls or a full coat, right to the edges.',do:'Drag the sauce over, then drizzle it with your finger.'},
  {k:'paint',it:'mayo',t:'cake',tool:'mayo',m:'Mayo',title:'Zigzag the mayo',tip:'Mayonnaise in thin zigzags. Plenty of Hiroshima purists skip it, so add as much as you like.',do:'Drag the mayo over, then zigzag your finger across.'},
- {k:'drop',it:'aonori',t:'cake',n:1,layer:'aonori',title:'Dust with aonori',tip:'Aonori is dried green seaweed powder. It brings a fresh, sea-salty smell and finishes it off.',do:'Drag the aonori on.'}
+ {k:'drop',it:'aonori',t:'cake',n:1,layer:'aonori',title:'Dust with aonori',tip:'Aonori is dried green seaweed powder. It brings a fresh, sea-salty smell and finishes it off.',do:'Drag the aonori on.'},
+ {k:'cut',it:'hera',t:'cake',n:3,m:'Cutting',title:'Cut it with the spatula',tip:'In Hiroshima you cut it right on the griddle with the spatula, into wedges or squares, and eat it straight from there.',do:'Drag the spatulas over, then swipe all the way across it three times.'}
 ];
 
 let S,sel=null,busy=false,ht,tick,tt,skipClick=false;
-const fresh=()=>({i:0,n:0,p:0,act:false,top:[],side:[],pos:'A',strokes:{sauce:[],mayo:[]},miss:0,t0:Date.now(),end:0,bites:[]});
+const fresh=()=>({i:0,n:0,p:0,act:false,top:[],side:[],pos:'A',strokes:{sauce:[],mayo:[],cut:[]},miss:0,t0:Date.now(),end:0,bites:[]});
 
 function rng(seed){let a=7;for(const ch of seed)a=(a*31+ch.charCodeAt(0))|0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
 const f=n=>n.toFixed(1);
@@ -373,6 +376,8 @@ function drawCv(){
   c.beginPath();c.moveTo(st[0][0]*D,st[0][1]*D);for(const p of st)c.lineTo(p[0]*D,p[1]*D);if(st.length===1)c.lineTo(st[0][0]*D+.1,st[0][1]*D);c.stroke();
   if(t==='sauce'){c.save();c.translate(-D*.008,-D*.01);c.strokeStyle='rgba(255,235,210,.22)';c.lineWidth=D*.012;c.stroke();c.restore()}
  }
+ c.shadowColor='transparent';
+ for(const [a,b] of (S.strokes.cut||[])){c.beginPath();c.moveTo(a[0]*D,a[1]*D);c.lineTo(b[0]*D,b[1]*D);c.strokeStyle='#2a140a';c.lineWidth=Math.max(4,D*.022);c.stroke();c.strokeStyle='rgba(248,212,102,.8)';c.lineWidth=Math.max(1.5,D*.007);c.stroke()}
  c.restore();
 }
 
@@ -382,7 +387,7 @@ function card(s){
  $('#pb i').style.width=(Math.min(S.i,steps.length)/steps.length*100)+'%';
  $('#ttl').textContent=done?'Ready to eat':s.title;
  $('#tip').textContent=done?'Golden crepe, sweet cabbage, crisp noodles and egg, glossy sauce. That is Hiroshima okonomiyaki.':s.tip;
- $('#do').textContent=done?(S.bites.length>=BITES?'All gone. Thanks for cooking!':'Tap the okonomiyaki to take a bite.'):s.do;
+ $('#do').textContent=done?(S.bites.length>=BITES?'All gone. Thanks for cooking!':'Say itadakimasu, then tap the okonomiyaki to take a bite.'):s.do;
 }
 function meter(){const s=steps[S.i];const on=!!s&&(S.act||s.k==='cook');meterEl.classList.toggle('on',on);if(!on)return;meterEl.querySelector('b').textContent=s.m;meterEl.querySelector('i').style.width=Math.min(100,S.p*100)+'%'}
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2300)}
@@ -412,7 +417,7 @@ function finish(){
  $('#sMiss').textContent=S.miss;
  $('#verdict').textContent=S.miss===0?'Not one ingredient out of order. You could work a Hiroshima counter.':S.miss<=3?'Nicely layered, with only a couple of mix-ups.':'Delicious anyway. Cook another to lock in the order.';
  applyBites();
- if(S.bites.length>=BITES)eaten();else setTimeout(()=>toast('Time to eat! Tap it to take a bite'),900);
+ if(S.bites.length>=BITES)eaten();else setTimeout(()=>{if(!S.bites.length){const b=document.createElement('div');b.className='say';b.textContent='Itadakimasu!';gr.append(b);setTimeout(()=>b.remove(),2300)}toast('Itadakimasu! Tap it to take a bite')},900);
 }
 const BITES=8;
 function applyBites(){
@@ -484,7 +489,8 @@ function handle(it,w){
  else if(s.k==='spread')list.push(s.pud);
  else if(!S.top.includes('paint'))S.top.push('paint');
  renderCake(s.k!=='paint');renderSide(s.t==='side');bounce(el);meter();
- toast(s.k==='chop'?'Tap tap tap to chop!':s.k==='spread'?'Now rub in circles to spread it':s.tool==='sauce'?'Now drizzle it on with your finger':'Now zigzag your finger across');
+ if(s.k==='cut'&&!S.top.includes('paint'))S.top.push('paint');
+ toast(s.k==='cut'?'Swipe all the way across to cut':s.k==='chop'?'Tap tap tap to chop!':s.k==='spread'?'Now rub in circles to spread it':s.tool==='sauce'?'Now drizzle it on with your finger':'Now zigzag your finger across');
 }
 
 function where(x,y){
@@ -543,6 +549,7 @@ gr.addEventListener('pointermove',e=>{
   if(s.k==='paint'){const st=S.strokes[s.tool];st[st.length-1].push(norm(e));progress(s,d/(G.D*2.6));if(!S.act)return}
   else if(s.k==='spread')progress(s,d/(G.D*4));
   else if(s.k==='chop')progress(s,d/(G.D*14));
+  else if(s.k==='cut'){g.ex=e.clientX;g.ey=e.clientY}
   if(!S.act)g=null;
  }else if(g.mode==='swipe'){if(g.y0-e.clientY>40){g=null;flip()}}
  else if(g.mode==='move')cake.style.transform=`translate(calc(-50% + ${e.clientX-g.x0}px),calc(-50% + ${e.clientY-g.y0}px)) scale(1.05) rotate(${(e.clientX-g.x0)/30}deg)`;
@@ -554,7 +561,17 @@ const grEnd=e=>{
   if(e.type==='pointerup'&&Math.hypot(cx-G.s[0],cy-G.s[1])<G.D*.55)doMove(cx,cy);
   else{cake.style.transform='';if(Math.hypot(dx,dy)>10)toast(`Drop it right on top of the ${steps[S.i].what}`)}
  }else if(m.mode==='swipe')toast('Swipe up to flip it');
+ else if(m.mode==='rub'&&steps[S.i]?.k==='cut'&&e.type==='pointerup'){
+  const r=cake.getBoundingClientRect(),n=(x,y)=>[(x-r.left)/r.width,(y-r.top)/r.height],a=n(m.x0,m.y0),b=n(e.clientX,e.clientY);
+  if(Math.hypot(b[0]-a[0],b[1]-a[1])<.5){toast('Swipe all the way across it');return}
+  const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  S.strokes.cut.push([[+(mx-ux).toFixed(3),+(my-uy).toFixed(3)],[+(mx+ux).toFixed(3),+(my+uy).toFixed(3)]]);
+  cutDone();
+ }
 };
+function cutDone(){const s=steps[S.i];S.n++;drawCv();bounce(cake);sparkle(G.c,6);S.p=S.n/s.n;meter();
+ const gb=gr.getBoundingClientRect(),cb=cake.getBoundingClientRect(),n=document.createElement('div');n.className='nom';n.textContent=['Slice!','Chop!','Snip!'][S.n%3];n.style.left=(cb.left-gb.left+cb.width/2)+'px';n.style.top=(cb.top-gb.top+cb.height*.3)+'px';gr.append(n);setTimeout(()=>n.remove(),900);
+ if(S.n>=s.n){busy=true;setTimeout(()=>{busy=false;complete()},500)}else toast(`${s.n-S.n} more ${s.n-S.n>1?'cuts':'cut'}`)}
 gr.addEventListener('pointerup',grEnd);gr.addEventListener('pointercancel',grEnd);
 gr.addEventListener('keydown',e=>{
  if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();
@@ -562,6 +579,7 @@ gr.addEventListener('keydown',e=>{
  const s=steps[S.i];if(!s||busy)return;
  if(sel&&!S.act){const it=sel;setSel(null);handle(it,s.t||'cake');return}
  if(S.act&&s.k==='paint'&&S.ok){$('#fin').click();return}
+ if(S.act&&s.k==='cut'){const a=Math.random()*3.14;S.strokes.cut.push([[.5-Math.cos(a),.5-Math.sin(a)],[.5+Math.cos(a),.5+Math.sin(a)]]);cutDone();return}
  if(S.act){if(s.k==='paint'){const y=.25+Math.random()*.5;S.strokes[s.tool].push([[.15,y],[.33,y-.1],[.5,y+.1],[.67,y-.1],[.85,y]])}progress(s,.25);return}
  if(s.k==='flip')flip();else if(s.k==='move')doMove(G.s[0],G.s[1]);
 });
